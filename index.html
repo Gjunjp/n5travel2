@@ -1,0 +1,1296 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>第二章：日本美食之旅</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Mochiy+Pop+One&family=Zen+Maru+Gothic:wght@400;500;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        /* 1. 全局設定 & 變數 */
+        :root {
+            --primary: #d35400;   /* 美食橘 */
+            --secondary: #2d3436; /* 鐵灰 */
+            --accent: #e67e22;    /* 亮橘 */
+            --highlight: #f39c12; /* 金黃 */
+            --bg-paper: #fffcf0;  /* 米黃紙色 */
+            --text-main: #2d3436;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        
+        body {
+            background-color: #f7f1e3;
+            /* 背景 Emoji 裝飾 (食物主題) */
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Ctext x='10' y='30' font-size='24' fill-opacity='0.1'%3E🍜%3C/text%3E%3Ctext x='50' y='70' font-size='24' fill-opacity='0.1'%3E🍙%3C/text%3E%3Ctext x='10' y='70' font-size='24' fill-opacity='0.1'%3E🍱%3C/text%3E%3Ctext x='50' y='30' font-size='24' fill-opacity='0.1'%3E🍤%3C/text%3E%3C/svg%3E");
+            font-family: 'Zen Maru Gothic', 'Noto Sans TC', sans-serif; /* 改為圓體 */
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 40px;
+            gap: 30px;
+            min-height: 100vh;
+            padding-bottom: 100px;
+        }
+
+        /* 2. 投影片容器 */
+        .slide {
+            width: 1000px;
+            height: 700px;
+            background-color: var(--bg-paper);
+            position: relative;
+            overflow: hidden;
+            border-radius: 20px; /* 更圓潤的邊角 */
+            border: 3px solid #dcdde1;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            display: none;
+            flex-direction: column;
+            page-break-after: always;
+            transition: transform 0.2s;
+        }
+
+        /* 和風邊框裝飾 */
+        .slide::before {
+            content: '';
+            position: absolute;
+            top: 15px; left: 15px; right: 15px; bottom: 15px;
+            border: 2px dashed rgba(211, 84, 0, 0.3); /* 改為虛線更可愛 */
+            pointer-events: none;
+            z-index: 0;
+            border-radius: 15px;
+        }
+
+        .slide.active { display: flex; }
+
+        /* 內容區域 */
+        .content {
+            padding: 40px 60px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            z-index: 1;
+            overflow-y: auto;
+        }
+
+        /* 3. 排版與標題 */
+        h1 {
+            font-family: 'Mochiy Pop One', sans-serif; /* 可愛標題字體 */
+            color: var(--primary);
+            font-size: 64px;
+            text-align: center;
+            margin: auto;
+            text-shadow: 3px 3px 0px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            background: var(--primary);
+            color: white;
+            font-family: 'Mochiy Pop One', sans-serif; /* 可愛標題字體 */
+            padding: 15px 40px;
+            font-size: 32px;
+            margin: 0;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            box-shadow: 0 4px 0 rgba(0,0,0,0.1);
+            /* 暖色系波點背景 */
+            background-image: radial-gradient(#e67e22 20%, transparent 20%);
+            background-color: var(--primary);
+            background-size: 15px 15px;
+        }
+
+        h2 rt { color: white !important; opacity: 1; }
+
+        p, li {
+            font-size: 24px;
+            color: var(--text-main);
+            line-height: 1.8;
+            margin-bottom: 15px;
+            font-weight: 700; /* 圓體加粗更可愛 */
+        }
+
+        ruby { font-family: 'Zen Maru Gothic', sans-serif; }
+        rt {
+            font-size: 0.6em;
+            color: var(--primary);
+            font-weight: bold;
+            transform: translateY(-3px); 
+        }
+
+        .cn {
+            display: block;
+            color: #7f8c8d;
+            font-size: 0.9em;
+            font-weight: normal;
+            background: rgba(255,255,255,0.8);
+            padding: 2px 8px;
+            border-radius: 10px;
+            width: fit-content;
+            margin-top: 2px;
+            font-family: 'Zen Maru Gothic', 'Noto Sans TC', sans-serif;
+        }
+
+        /* 4. 故事框 */
+        .story-box {
+            background: white;
+            padding: 25px;
+            border: 3px solid var(--secondary);
+            border-radius: 15px; /* 圓角 */
+            box-shadow: 5px 5px 0px rgba(44, 62, 80, 0.2);
+            position: relative;
+            margin-bottom: 20px;
+        }
+        
+        /* 飯糰裝飾 */
+        .story-box::after {
+            content: '🍙';
+            position: absolute;
+            top: -15px; right: -10px;
+            font-size: 30px;
+            background: white;
+            border-radius: 50%;
+            padding: 5px;
+            border: 2px solid var(--secondary);
+        }
+
+        /* 5. 對話框 */
+        .chat-container {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        .message {
+            max-width: 85%;
+            padding: 15px 25px;
+            border-radius: 20px;
+            position: relative;
+            font-size: 22px;
+            box-shadow: 3px 3px 0px rgba(0,0,0,0.1);
+            border: 2px solid var(--text-main);
+        }
+        .msg-left {
+            align-self: flex-start;
+            background: white;
+            border-bottom-left-radius: 0;
+        }
+        .msg-right {
+            align-self: flex-end;
+            background: #ffeaa7; /* 淺黃 */
+            color: var(--text-main);
+            border-bottom-right-radius: 0;
+        }
+        .msg-right .cn { color: #555; }
+        .msg-right rt { color: #d35400; }
+
+        /* 6. 單字卡 */
+        .vocab-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            grid-template-rows: repeat(2, 1fr);
+            gap: 15px;
+            width: 100%;
+        }
+        
+        .vocab-card {
+            background: white;
+            border: 2px solid #ccc;
+            border-radius: 15px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 10px;
+            box-shadow: 3px 3px 0px rgba(0,0,0,0.1);
+            transition: transform 0.2s;
+            position: relative;
+        }
+        
+        .vocab-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary);
+            box-shadow: 3px 6px 0px rgba(211, 84, 0, 0.2);
+        }
+
+        .vocab-word {
+            font-size: 26px;
+            font-weight: bold;
+            color: var(--text-main);
+            margin-bottom: 5px;
+            font-family: 'Mochiy Pop One', sans-serif; /* 單字用可愛字體 */
+        }
+
+        .vocab-pos {
+            background: var(--secondary);
+            color: white;
+            font-size: 12px;
+            padding: 4px 8px;
+            border-radius: 10px;
+            margin-bottom: 5px;
+        }
+        .vocab-cn {
+            color: var(--primary);
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        /* 7. 表格樣式 (Counting) */
+        .count-table-wrapper {
+            width: 100%;
+            height: 100%;
+            overflow-y: auto;
+        }
+        .count-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            font-family: 'Zen Maru Gothic', sans-serif;
+            background: white;
+            border: 2px solid var(--secondary);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        .count-table th {
+            background: var(--primary);
+            color: white;
+            padding: 10px;
+            font-size: 20px;
+            font-family: 'Mochiy Pop One', sans-serif;
+            border-bottom: 2px solid var(--secondary);
+        }
+        .count-table td {
+            padding: 8px;
+            text-align: center;
+            font-size: 20px;
+            border-bottom: 1px dashed #ccc;
+            color: var(--text-main);
+        }
+        .count-table tr:last-child td { border-bottom: none; }
+        .count-table tr:nth-child(even) { background-color: #fffcf0; }
+        .num-col {
+            font-family: 'Mochiy Pop One', sans-serif;
+            color: var(--accent);
+        }
+
+        /* 8. 角色介紹卡 */
+        .game-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; }
+        .game-card {
+            background: white;
+            border: 3px solid var(--secondary);
+            border-radius: 20px;
+            padding: 25px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+            box-shadow: 6px 6px 0px rgba(0,0,0,0.1);
+        }
+
+        /* 9. 工具列 & 其他 */
+        .blank {
+            display: inline-block;
+            width: 120px;
+            border-bottom: 3px solid var(--text-main);
+            text-align: center;
+            background: #eee;
+            margin: 0 5px;
+            border-radius: 4px;
+        }
+        
+        .role-icon { font-size: 40px; margin-right: 15px; }
+        
+        .page-number {
+            position: absolute;
+            bottom: 15px; right: 20px;
+            font-size: 18px;
+            color: #fff;
+            font-family: 'Mochiy Pop One', sans-serif;
+            background: var(--accent);
+            padding: 5px 15px;
+            border-radius: 20px;
+        }
+
+        /* 可收合工具列 */
+        #toolbar {
+            position: fixed;
+            bottom: 20px; left: 50%; transform: translateX(-50%);
+            background: var(--secondary);
+            color: white;
+            padding: 10px 25px;
+            border-radius: 50px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+            display: flex; gap: 15px;
+            z-index: 9999;
+            align-items: center;
+            border: 3px solid white;
+            transition: all 0.3s ease;
+            font-family: 'Zen Maru Gothic', sans-serif;
+        }
+
+        #toolbar.minimized {
+            width: 60px;
+            padding: 10px;
+            justify-content: center;
+            overflow: hidden;
+            border-radius: 50%;
+        }
+
+        #toolbar.minimized > *:not(#toggle-btn) { display: none; }
+        
+        #toolbar button {
+            background: #576574;
+            border: none;
+            color: white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: 0.2s;
+            font-weight: bold;
+            white-space: nowrap;
+            font-family: 'Zen Maru Gothic', sans-serif;
+        }
+        #toolbar button:hover { background: var(--primary); transform: translateY(-2px); }
+        #toolbar button.active { background: var(--accent); }
+
+        #toggle-btn {
+            background: var(--primary) !important;
+            min-width: 40px;
+        }
+
+        #toolbar .separator {
+            width: 1px; height: 20px; background: #999; margin: 0 5px;
+        }
+
+        /* 編輯模式 */
+        .slide[contenteditable="true"] { outline: 4px dashed var(--primary); cursor: text; }
+        .move-mode .draggable { cursor: grab; border: 3px dashed var(--primary); background: rgba(255,255,255,0.9); border-radius: 10px; }
+        .slide img.draggable { position: absolute; border: 4px solid white; box-shadow: 3px 3px 8px rgba(0,0,0,0.2); border-radius: 10px; }
+
+        @media print {
+            body { background: white; padding: 0; display: block; }
+            .slide { display: flex !important; margin: 0; page-break-after: always; width: 100%; height: 100%; border: none; outline: none !important; box-shadow: none; }
+            #toolbar { display: none; }
+            .content { background: white; }
+        }
+    </style>
+</head>
+<body class="theme-japan">
+
+    <input type="file" id="img-upload" hidden accept="image/*" onchange="handleImageUpload(this)">
+
+    <div id="toolbar">
+        <button id="toggle-btn" onclick="toggleToolbar()">▼</button>
+        <span style="font-weight:bold; color:#f1c40f;">🛠️ 教室：</span>
+        <button onclick="changeSlide(-1)">◀ 前</button>
+        <span id="page-indicator" style="font-size:14px; margin:0 5px;">1 / 30</span>
+        <button onclick="changeSlide(1)">次 ▶</button>
+        <div class="separator"></div>
+        <button id="btn-edit" onclick="toggleEdit()">✏️ 寫字</button>
+        <button id="btn-move" onclick="toggleMove()">✋ 移動</button>
+        <div class="separator"></div>
+        <button onclick="triggerImageUpload()">📷 貼圖</button>
+        <button onclick="adjustSize(2)">A+</button>
+        <button onclick="adjustSize(-2)">A-</button>
+        <button onclick="window.print()" style="background:#0984e3;">🖨️ PDF</button>
+    </div>
+
+    <!-- Slide 1: Cover -->
+    <div class="slide active">
+        <div style="flex:1; display:flex; flex-direction:column; justify-content:center; align-items:center;">
+            <div style="background:white; padding:50px; border-radius:50%; border:8px solid var(--primary); width:300px; height:300px; display:flex; align-items:center; justify-content:center; margin-bottom:30px; box-shadow: 10px 10px 0 #f1c40f;">
+                <i class="fa-solid fa-utensils" style="font-size: 120px; color: var(--primary);"></i>
+            </div>
+            <h1><ruby>第二章<rt>だいにしょう</rt></ruby><br><ruby>日本<rt>にほん</rt></ruby>のグルメ</h1>
+            <p style="font-size: 28px; margin-top: 20px; color:#555;">第二章：日本美食之旅</p>
+            <p style="margin-top: 30px; background: var(--secondary); color: white; padding: 10px 30px; border-radius: 30px; font-weight:bold;">N5 初級日語課程</p>
+        </div>
+        <div class="page-number">1 / 30</div>
+    </div>
+
+    <!-- Slide 2: Introduction to Characters -->
+    <div class="slide">
+        <h2><ruby>登場<rt>とうじょう</rt></ruby><ruby>人物<rt>じんぶつ</rt></ruby> (登場人物)</h2>
+        <div class="content game-grid">
+            <div class="game-card">
+                <i class="fa-solid fa-user" style="font-size: 60px; color: var(--primary); margin-bottom: 10px;"></i>
+                <h3 style="margin: 0 0 10px 0; font-size: 28px; font-family:'Mochiy Pop One';"><ruby>翔太<rt>しょうた</rt></ruby></h3>
+                <div style="text-align: left; width: 85%;">
+                    <p style="margin: 5px 0;">● <ruby>仕事<rt>しごと</rt></ruby>：<ruby>会社員<rt>かいしゃいん</rt></ruby> <span class="cn">職業：上班族</span></p>
+                    <p style="margin: 5px 0;">● <ruby>好<rt>す</rt></ruby>き：ラーメン <span class="cn">喜歡：拉麵</span></p>
+                    <p style="margin: 5px 0;">● <ruby>苦<rt>にが</rt></ruby><ruby>手<rt>て</rt></ruby>：<ruby>納豆<rt>なっとう</rt></ruby> <span class="cn">不喜歡：納豆</span></p>
+                </div>
+            </div>
+            <div class="game-card">
+                <i class="fa-solid fa-user" style="font-size: 60px; color: var(--accent); margin-bottom: 10px;"></i>
+                <h3 style="margin: 0 0 10px 0; font-size: 28px; font-family:'Mochiy Pop One';">あき</h3>
+                <div style="text-align: left; width: 85%;">
+                    <p style="margin: 5px 0;">● <ruby>好<rt>す</rt></ruby>き：<ruby>抹茶<rt>まっちゃ</rt></ruby>、お<ruby>寿司<rt>すし</rt></ruby> <span class="cn">喜歡：抹茶、壽司</span></p>
+                    <p style="margin: 5px 0;">● <ruby>苦<rt>にが</rt></ruby><ruby>手<rt>て</rt></ruby>：<ruby>辛<rt>から</rt></ruby>いもの <span class="cn">不喜歡：辣的東西</span></p>
+                    <p style="margin: 5px 0;">● <ruby>目標<rt>もくひょう</rt></ruby>：カフェ<ruby>巡<rt>めぐ</rt></ruby>り <span class="cn">目標：咖啡廳巡禮</span></p>
+                </div>
+            </div>
+        </div>
+        <div class="page-number">2 / 30</div>
+    </div>
+
+    <!-- Slide 3: Story Part 1 -->
+    <div class="slide">
+        <h2>ストーリー 1：お<ruby>店<rt>みせ</rt></ruby><ruby>探<rt>さが</rt></ruby>し (找餐廳)</h2>
+        <div class="content">
+            <div class="story-box">
+                <p>
+                    <span class="role-icon">👦🏻</span>お<ruby>腹<rt>なか</rt></ruby>が すきました。
+                    <span class="cn">肚子餓了。</span>
+                </p>
+                <p>
+                    <ruby>今日<rt>きょう</rt></ruby>は <ruby>天気<rt>てんき</rt></ruby>が いいです。
+                    <span class="cn">今天天氣很好。</span>
+                </p>
+                <p>
+                    <ruby>美味<rt>おい</rt></ruby>しい <ruby>昼<rt>ひる</rt></ruby>ご<ruby>飯<rt>はん</rt></ruby>を <ruby>食<rt>た</rt></ruby>べたいです。
+                    <span class="cn">想吃好吃的午餐。</span>
+                </p>
+                <p>
+                    あきさんと <ruby>一緒<rt>いっしょ</rt></ruby>に <ruby>探<rt>さが</rt></ruby>します。
+                    <span class="cn">和 Aki 一起找。</span>
+                </p>
+            </div>
+        </div>
+        <div class="page-number">3 / 30</div>
+    </div>
+
+    <!-- Slide 4: Dialogue 1 -->
+    <div class="slide">
+        <h2><ruby>会話<rt>かいわ</rt></ruby> 1：<ruby>誘<rt>さそ</rt></ruby>い (邀約)</h2>
+        <div class="content chat-container">
+            <div class="message msg-right">
+                あきさん、もう 12<ruby>時<rt>じ</rt></ruby>ですね。<br>
+                <ruby>昼<rt>ひる</rt></ruby>ご<ruby>飯<rt>はん</rt></ruby>を <ruby>食<rt>た</rt></ruby>べませんか。
+                <span class="cn">Aki，已經12點了呢。要不要吃午餐？</span>
+            </div>
+            <div class="message msg-left">
+                いいですね。<ruby>食<rt>た</rt></ruby>べましょう。<br>
+                <ruby>何<rt>なに</rt></ruby>が いいですか。
+                <span class="cn">好啊。走吧(吃吧)。什麼好呢？</span>
+            </div>
+            <div class="message msg-right">
+                あの <ruby>店<rt>みせ</rt></ruby>は どうですか。<br>
+                天ぷらが <ruby>有名<rt>ゆうめい</rt></ruby>ですよ。
+                <span class="cn">那家店如何？天婦羅很有名喔。</span>
+            </div>
+            <div class="message msg-left">
+                はい、<ruby>行<rt>い</rt></ruby>きましょう！
+                <span class="cn">好，去吧！</span>
+            </div>
+        </div>
+        <div class="page-number">4 / 30</div>
+    </div>
+
+    <!-- Slide 5: Vocabulary List 1 -->
+    <div class="slide">
+        <h2><ruby>単語<rt>たんご</rt></ruby>リスト (食<ruby>べ<rt></rt></ruby><ruby>物<rt>もの</rt></ruby>)</h2>
+        <div class="content">
+            <div class="vocab-grid">
+                <!-- Row 1 -->
+                <div class="vocab-card">
+                    <div class="vocab-pos">名詞</div>
+                    <div class="vocab-word"><ruby>朝<rt>あさ</rt></ruby>ご<ruby>飯<rt>はん</rt></ruby></div>
+                    <div class="vocab-cn">早餐</div>
+                </div>
+                <div class="vocab-card">
+                    <div class="vocab-pos">名詞</div>
+                    <div class="vocab-word"><ruby>昼<rt>ひる</rt></ruby>ご<ruby>飯<rt>はん</rt></ruby></div>
+                    <div class="vocab-cn">午餐</div>
+                </div>
+                <div class="vocab-card">
+                    <div class="vocab-pos">名詞</div>
+                    <div class="vocab-word"><ruby>晩<rt>ばん</rt></ruby>ご<ruby>飯<rt>はん</rt></ruby></div>
+                    <div class="vocab-cn">晚餐</div>
+                </div>
+                <div class="vocab-card">
+                    <div class="vocab-pos">名詞</div>
+                    <div class="vocab-word">ラーメン</div>
+                    <div class="vocab-cn">拉麵</div>
+                </div>
+                <div class="vocab-card">
+                    <div class="vocab-pos">名詞</div>
+                    <div class="vocab-word">うどん</div>
+                    <div class="vocab-cn">烏龍麵</div>
+                </div>
+                <!-- Row 2 -->
+                <div class="vocab-card">
+                    <div class="vocab-pos">名詞</div>
+                    <div class="vocab-word">そば</div>
+                    <div class="vocab-cn">蕎麥麵</div>
+                </div>
+                <div class="vocab-card">
+                    <div class="vocab-pos">名詞</div>
+                    <div class="vocab-word">天ぷら</div>
+                    <div class="vocab-cn">天婦羅</div>
+                </div>
+                <div class="vocab-card">
+                    <div class="vocab-pos">名詞</div>
+                    <div class="vocab-word">牛丼</div>
+                    <div class="vocab-cn">牛丼</div>
+                </div>
+                <div class="vocab-card">
+                    <div class="vocab-pos">名詞</div>
+                    <div class="vocab-word">お<ruby>水<rt>みず</rt></ruby></div>
+                    <div class="vocab-cn">水</div>
+                </div>
+                <div class="vocab-card">
+                    <div class="vocab-pos">名詞</div>
+                    <div class="vocab-word">お<ruby>茶<rt>ちゃ</rt></ruby></div>
+                    <div class="vocab-cn">茶</div>
+                </div>
+            </div>
+        </div>
+        <div class="page-number">5 / 30</div>
+    </div>
+
+    <!-- Slide 6: Grammar Point 1 -->
+    <div class="slide">
+        <h2><ruby>文法<rt>ぶんぽう</rt></ruby> 1：<ruby>勧誘<rt>かんゆう</rt></ruby> (邀約)</h2>
+        <div class="content">
+            <div style="background: white; padding: 20px; border-radius: 15px; border-left: 8px solid var(--accent); box-shadow: 0 2px 5px rgba(0,0,0,0.1);">
+                <p style="font-size: 30px; font-weight: bold;">
+                    <ruby>動詞<rt>どうし</rt></ruby> (ます<ruby>形<rt>けい</rt></ruby>) + ませんか
+                </p>
+                <p class="cn">要不要...？ (禮貌詢問)</p>
+                <hr style="border: 1px dashed #ccc;">
+                <p style="font-size: 30px; font-weight: bold;">
+                    <ruby>動詞<rt>どうし</rt></ruby> (ます<ruby>形<rt>けい</rt></ruby>) + ましょう
+                </p>
+                <p class="cn">...吧！ (積極提議)</p>
+            </div>
+            <br>
+            <p>1. <ruby>映画<rt>えいが</rt></ruby>を <ruby>見<rt>み</rt></ruby><strong>ませんか</strong>。<span class="cn">(要不要看電影？)</span></p>
+            <br>
+            <p>2. はい、<ruby>見<rt>み</rt></ruby><strong>ましょう</strong>。<span class="cn">(好，看吧！)</span></p>
+        </div>
+        <div class="page-number">6 / 30</div>
+    </div>
+
+    <!-- Slide 7: Grammar Practice 1 -->
+    <div class="slide">
+        <h2><ruby>練習<rt>れんしゅう</rt></ruby> (邀約練習)</h2>
+        <div class="content">
+            <p>請將動詞改成邀約形 (～ませんか)：</p>
+            <br>
+            <ol style="margin-left: 40px;">
+                <li>
+                    <ruby>行<rt>い</rt></ruby>きます (去) <i class="fa-solid fa-arrow-right"></i> _______________
+                    <p class="cn">(要不要去？)</p>
+                </li>
+                <br>
+                <li>
+                    <ruby>飲<rt>の</rt></ruby>みます (喝) <i class="fa-solid fa-arrow-right"></i> _______________
+                    <p class="cn">(要不要喝？)</p>
+                </li>
+                <br>
+                <li>
+                    <ruby>食<rt>た</rt></ruby>べます (吃) <i class="fa-solid fa-arrow-right"></i> _______________
+                    <p class="cn">(要不要吃？)</p>
+                </li>
+            </ol>
+        </div>
+        <div class="page-number">7 / 30</div>
+    </div>
+
+    <!-- Slide 8: Game 1 -->
+    <div class="slide">
+        <h2>ゲーム：<ruby>単語<rt>たんご</rt></ruby>マッチング (連連看)</h2>
+        <div class="content">
+            <p style="text-align: center;">請將左邊的日文與右邊的中文連線：</p>
+            <div style="display: flex; justify-content: space-around; margin-top: 50px;">
+                <div style="display: flex; flex-direction: column; gap: 30px;">
+                    <div class="game-card">ア. あさごはん</div>
+                    <div class="game-card">イ. てんぷら</div>
+                    <div class="game-card">ウ. のみます</div>
+                </div>
+                <div style="display: flex; flex-direction: column; gap: 30px;">
+                    <div class="game-card">① 天婦羅</div>
+                    <div class="game-card">② 喝</div>
+                    <div class="game-card">③ 早餐</div>
+                </div>
+            </div>
+        </div>
+        <div class="page-number">8 / 30</div>
+    </div>
+
+    <!-- Slide 9: Story Part 2 -->
+    <div class="slide">
+        <h2>ストーリー 2：お<ruby>店<rt>みせ</rt></ruby>に<ruby>入<rt>はい</rt></ruby>る (進店)</h2>
+        <div class="content">
+            <div class="story-box">
+                <p>
+                    <span class="role-icon">👦🏻</span>お<ruby>店<rt>みせ</rt></ruby>に <ruby>入<rt>はい</rt></ruby>りました。
+                    <span class="cn">進了店裡。</span>
+                </p>
+                <p>
+                    メニューを <ruby>見<rt>み</rt></ruby>ます。
+                    <span class="cn">看菜單。</span>
+                </p>
+                <p>
+                    いろいろな <ruby>料理<rt>りょうり</rt></ruby>が あります。
+                    <span class="cn">有各式各樣的料理。</span>
+                </p>
+                <p>
+                    <ruby>私<rt>わたし</rt></ruby>は 天ぷらそばを <ruby>食<rt>た</rt></ruby>べたいです。
+                    <span class="cn">我想吃天婦羅蕎麥麵。</span>
+                </p>
+            </div>
+        </div>
+        <div class="page-number">9 / 30</div>
+    </div>
+
+    <!-- Slide 10: Dialogue 2 -->
+    <div class="slide">
+        <h2><ruby>会話<rt>かいわ</rt></ruby> 2：<ruby>注文<rt>ちゅうもん</rt></ruby> (點餐)</h2>
+        <div class="content chat-container">
+            <div class="message msg-left">
+                いらっしゃいませ。<br>
+                ご<ruby>注文<rt>ちゅうもん</rt></ruby>は？
+                <span class="cn">(店員) 歡迎光臨。請問要點什麼？</span>
+            </div>
+            <div class="message msg-right">
+                天ぷらそばを ひとつ ください。
+                <span class="cn">(翔太) 請給我一份天婦羅蕎麥麵。</span>
+            </div>
+            <div class="message msg-left">
+                はい。お<ruby>客様<rt>きゃくさま</rt></ruby>は？
+                <span class="cn">好的。這位客人呢？</span>
+            </div>
+            <div class="message msg-right">
+                <ruby>私<rt>わたし</rt></ruby>は うどんを ください。
+                <span class="cn">(Aki) 請給我烏龍麵。</span>
+            </div>
+        </div>
+        <div class="page-number">10 / 30</div>
+    </div>
+
+    <!-- Slide 11: Vocab List 2 -->
+    <div class="slide">
+        <h2><ruby>単語<rt>たんご</rt></ruby>リスト (メニュー)</h2>
+        <div class="content">
+            <div class="vocab-grid">
+                <div class="vocab-card">
+                    <div class="vocab-pos">名詞</div>
+                    <div class="vocab-word">メニュー</div>
+                    <div class="vocab-cn">菜單</div>
+                </div>
+                <div class="vocab-card">
+                    <div class="vocab-pos">名詞</div>
+                    <div class="vocab-word">カレー</div>
+                    <div class="vocab-cn">咖哩</div>
+                </div>
+                <div class="vocab-card">
+                    <div class="vocab-pos">名詞</div>
+                    <div class="vocab-word">とんかつ</div>
+                    <div class="vocab-cn">炸豬排</div>
+                </div>
+                <div class="vocab-card">
+                    <div class="vocab-pos">名詞</div>
+                    <div class="vocab-word">定食</div>
+                    <div class="vocab-cn">定食 (套餐)</div>
+                </div>
+                <div class="vocab-card">
+                    <div class="vocab-pos">名詞</div>
+                    <div class="vocab-word">味噌汁</div>
+                    <div class="vocab-cn">味噌湯</div>
+                </div>
+                <div class="vocab-card">
+                    <div class="vocab-pos">い<ruby>形<rt>けい</rt></ruby></div>
+                    <div class="vocab-word"><ruby>美味<rt>おい</rt></ruby>しい</div>
+                    <div class="vocab-cn">好吃的</div>
+                </div>
+                <div class="vocab-card">
+                    <div class="vocab-pos">い<ruby>形<rt>けい</rt></ruby></div>
+                    <div class="vocab-word"><ruby>甘<rt>あま</rt></ruby>い</div>
+                    <div class="vocab-cn">甜的</div>
+                </div>
+                <div class="vocab-card">
+                    <div class="vocab-pos">い<ruby>形<rt>けい</rt></ruby></div>
+                    <div class="vocab-word"><ruby>辛<rt>から</rt></ruby>い</div>
+                    <div class="vocab-cn">辣/鹹的</div>
+                </div>
+                <div class="vocab-card">
+                    <div class="vocab-pos">い<ruby>形<rt>けい</rt></ruby></div>
+                    <div class="vocab-word"><ruby>熱<rt>あつ</rt></ruby>い</div>
+                    <div class="vocab-cn">熱的</div>
+                </div>
+                <div class="vocab-card">
+                    <div class="vocab-pos">い<ruby>形<rt>けい</rt></ruby></div>
+                    <div class="vocab-word"><ruby>冷<rt>つめ</rt></ruby>たい</div>
+                    <div class="vocab-cn">冰的</div>
+                </div>
+            </div>
+        </div>
+        <div class="page-number">11 / 30</div>
+    </div>
+
+    <!-- Slide 12: Grammar 2 (Let's) -->
+    <div class="slide">
+        <h2><ruby>文法<rt>ぶんぽう</rt></ruby> 2：～しましょう (提議)</h2>
+        <div class="content">
+            <div style="background: white; padding: 20px; border-radius: 15px; border: 2px solid #ccc;">
+                <p><strong><ruby>動詞<rt>どうし</rt></ruby> (ます<ruby>形<rt>けい</rt></ruby>) + ましょう</strong></p>
+                <p class="cn">我們做...吧！ (決定行動)</p>
+            </div>
+            <br>
+            <p>1. <ruby>食<rt>た</rt></ruby>べましょう。<span class="cn">(開動吧/吃吧)</span></p>
+            <br>
+            <p>2. <ruby>行<rt>い</rt></ruby>きましょう。<span class="cn">(走吧)</span></p>
+            <br>
+            <p>3. <ruby>帰<rt>かえ</rt></ruby>りましょう。<span class="cn">(回家吧)</span></p>
+        </div>
+        <div class="page-number">12 / 30</div>
+    </div>
+
+    <!-- Slide 13: Practice Grammar 2 -->
+    <div class="slide">
+        <h2><ruby>練習<rt>れんしゅう</rt></ruby> (提議練習)</h2>
+        <div class="content">
+            <p>請將動詞改成提議形 (～しましょう)：</p>
+            <br>
+            <p>1. <ruby>買<rt>か</rt></ruby>います (買) <i class="fa-solid fa-arrow-right"></i> _______________</p>
+            <p class="cn">(買吧)</p>
+            <br>
+            <p>2. <ruby>飲<rt>の</rt></ruby>みます (喝) <i class="fa-solid fa-arrow-right"></i> _______________</p>
+            <p class="cn">(喝吧)</p>
+            <br>
+            <p>3. <ruby>見<rt>み</rt></ruby>ます (看) <i class="fa-solid fa-arrow-right"></i> _______________</p>
+            <p class="cn">(看吧)</p>
+        </div>
+        <div class="page-number">13 / 30</div>
+    </div>
+
+    <!-- Slide 14: LINE Chat 1 -->
+    <div class="slide">
+        <h2>LINE <ruby>会話<rt>かいわ</rt></ruby> 1：<ruby>待<rt>ま</rt></ruby>ち<ruby>合<rt>あ</rt></ruby>わせ (會合)</h2>
+        <div class="content chat-container">
+            <div class="message msg-right">
+                <ruby>今<rt>いま</rt></ruby>、どこですか。
+                <span class="cn">你現在在哪裡？</span>
+            </div>
+            <div class="message msg-left">
+                <ruby>駅<rt>えき</rt></ruby>の <ruby>前<rt>まえ</rt></ruby>に います。<br>
+                <ruby>早<rt>はや</rt></ruby>く <ruby>行<rt>い</rt></ruby>きましょう。
+                <span class="cn">我在車站前面。快點走吧。</span>
+            </div>
+            <div class="message msg-right">
+                はい。<ruby>腹<rt>はら</rt></ruby>ペコです！
+                <span class="cn">好。肚子餓扁了！</span>
+            </div>
+        </div>
+        <div class="page-number">14 / 30</div>
+    </div>
+
+    <!-- Slide 15: LINE Chat 2 -->
+    <div class="slide">
+        <h2>LINE <ruby>会話<rt>かいわ</rt></ruby> 2：<ruby>店<rt>みせ</rt></ruby>を<ruby>決<rt>き</rt></ruby>める (決定店家)</h2>
+        <div class="content chat-container">
+            <div class="message msg-left">
+                ラーメンと お寿司、どっちが いいですか。
+                <span class="cn">拉麵和壽司，哪個好？</span>
+            </div>
+            <div class="message msg-right">
+                ラーメンが いいです。<br>
+                <ruby>温<rt>あたた</rt></ruby>かいですから。
+                <span class="cn">拉麵好。因為很溫暖。</span>
+            </div>
+            <div class="message msg-left">
+                わかりました。(スタンプ: OK!)
+                <span class="cn">知道了。</span>
+            </div>
+        </div>
+        <div class="page-number">15 / 30</div>
+    </div>
+
+    <!-- Slide 16: Vocab 3 (Counters) -->
+    <div class="slide">
+        <h2><ruby>単語<rt>たんご</rt></ruby>リスト (数の数え方)</h2>
+        <div class="content">
+            <div class="count-table-wrapper">
+                <table class="count-table">
+                    <thead>
+                        <tr>
+                            <th style="width: 50px;">#</th>
+                            <th>～つ<span class="cn-header">個 (通用)</span></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td class="num-col">1</td><td>ひとつ</td></tr>
+                        <tr><td class="num-col">2</td><td>ふたつ</td></tr>
+                        <tr><td class="num-col">3</td><td>みっつ</td></tr>
+                        <tr><td class="num-col">4</td><td>よっつ</td></tr>
+                        <tr><td class="num-col">5</td><td>いつつ</td></tr>
+                        <tr><td class="num-col">6</td><td>むっつ</td></tr>
+                        <tr><td class="num-col">7</td><td>ななつ</td></tr>
+                        <tr><td class="num-col">8</td><td>やっつ</td></tr>
+                        <tr><td class="num-col">9</td><td>ここのつ</td></tr>
+                        <tr><td class="num-col">10</td><td>とお</td></tr>
+                        <tr><td class="num-col">?</td><td>いくつ</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        <div class="page-number">16 / 30</div>
+    </div>
+
+    <!-- Slide 17: Grammar 3 (Counters) -->
+    <div class="slide">
+        <h2><ruby>文法<rt>ぶんぽう</rt></ruby> 3：<ruby>助数詞<rt>じょすうし</rt></ruby> (量詞)</h2>
+        <div class="content">
+            <div style="background: white; padding: 20px; border-radius: 15px; border-left: 8px solid var(--accent);">
+                <p><strong>[名詞] を [量詞] ください。</strong></p>
+                <p class="cn">請給我 [數量] 的 [名詞]。</p>
+            </div>
+            <br>
+            <p>1. ハンバーガーを <strong>ひとつ</strong> ください。</p>
+            <p class="cn">請給我一個漢堡。</p>
+            <br>
+            <p>2. コーヒーを <strong>ふたつ</strong> ください。</p>
+            <p class="cn">請給我兩杯咖啡。</p>
+        </div>
+        <div class="page-number">17 / 30</div>
+    </div>
+
+    <!-- Slide 18: Practice G3 -->
+    <div class="slide">
+        <h2><ruby>練習<rt>れんしゅう</rt></ruby> (點餐練習)</h2>
+        <div class="content">
+            <p>請用「～を ～つ ください」點餐：</p>
+            <br>
+            <p>1. うどん (3) <i class="fa-solid fa-arrow-right"></i> _______________</p>
+            <p class="cn">(請給我3碗烏龍麵)</p>
+            <br>
+            <p>2. カレー (1) <i class="fa-solid fa-arrow-right"></i> _______________</p>
+            <p class="cn">(請給我1份咖哩)</p>
+            <br>
+            <p>3. 天ぷら (5) <i class="fa-solid fa-arrow-right"></i> _______________</p>
+            <p class="cn">(請給我5個天婦羅)</p>
+        </div>
+        <div class="page-number">18 / 30</div>
+    </div>
+
+    <!-- Slide 19: Game 2 (Count Quiz) -->
+    <div class="slide">
+        <h2>ゲーム：<ruby>数<rt>かず</rt></ruby>クイズ (數字測驗)</h2>
+        <div class="content">
+            <p>選出正確的讀音：</p>
+            <div class="story-box">
+                <p>1. <strong>四つ</strong> は？</p>
+                <p>A. よっつ &nbsp;&nbsp;&nbsp; B. よんつ</p>
+                <hr>
+                <p>2. <strong>八つ</strong> は？</p>
+                <p>A. はちつ &nbsp;&nbsp;&nbsp; B. やっつ</p>
+                <hr>
+                <p>3. <strong>十</strong> は？</p>
+                <p>A. じゅうつ &nbsp;&nbsp;&nbsp; B. とお</p>
+            </div>
+            <p style="text-align:center; color:var(--primary);">Ans: 1.A 2.B 3.B</p>
+        </div>
+        <div class="page-number">19 / 30</div>
+    </div>
+
+    <!-- Slide 20: Story 3 -->
+    <div class="slide">
+        <h2>ストーリー 3：<ruby>食事<rt>しょくじ</rt></ruby> (用餐)</h2>
+        <div class="content">
+            <div class="story-box">
+                <p>
+                    <span class="role-icon">👦🏻</span>料理が <ruby>来<rt>き</rt></ruby>ました。
+                    <span class="cn">料理來了。</span>
+                </p>
+                <p>
+                    「いただきます。」
+                    <span class="cn">「我開動了。」</span>
+                </p>
+                <p>
+                    天ぷらは <ruby>熱<rt>あつ</rt></ruby>くて、<ruby>美味<rt>おい</rt></ruby>しいです。
+                    <span class="cn">天婦羅很熱，很好吃。</span>
+                </p>
+                <p>
+                    とても お<ruby>腹<rt>なか</rt></ruby>が いっぱいです。
+                    <span class="cn">肚子非常飽。</span>
+                </p>
+            </div>
+        </div>
+        <div class="page-number">20 / 30</div>
+    </div>
+
+    <!-- Slide 21: Dialogue 3 -->
+    <div class="slide">
+        <h2><ruby>会話<rt>かいわ</rt></ruby> 3：<ruby>感想<rt>かんそう</rt></ruby> (感想)</h2>
+        <div class="content chat-container">
+            <div class="message msg-right">
+                天ぷらそばは どうでしたか。
+                <span class="cn">天婦羅蕎麥麵如何？</span>
+            </div>
+            <div class="message msg-left">
+                とても <ruby>美味<rt>おい</rt></ruby>しかったです。<br>
+                うどんは？
+                <span class="cn">非常好吃 (過去式)。烏龍麵呢？</span>
+            </div>
+            <div class="message msg-right">
+                うどんも <ruby>美味<rt>おい</rt></ruby>しかったです。<br>
+                でも、ちょっと <ruby>多<rt>おお</rt></ruby>かったです。
+                <span class="cn">烏龍麵也很好吃。但是，有點多 (過去式)。</span>
+            </div>
+        </div>
+        <div class="page-number">21 / 30</div>
+    </div>
+
+    <!-- Slide 22: Vocab 4 (Adjective Past) -->
+    <div class="slide">
+        <h2><ruby>単語<rt>たんご</rt></ruby>リスト (味の表現)</h2>
+        <div class="content">
+            <div class="vocab-grid">
+                <div class="vocab-card"><div class="vocab-word"><ruby>甘<rt>あま</rt></ruby>い</div><div class="vocab-cn">甜的</div></div>
+                <div class="vocab-card"><div class="vocab-word"><ruby>辛<rt>から</rt></ruby>い</div><div class="vocab-cn">辣的</div></div>
+                <div class="vocab-card"><div class="vocab-word"><ruby>塩辛<rt>しおから</rt></ruby>い</div><div class="vocab-cn">鹹的</div></div>
+                <div class="vocab-card"><div class="vocab-word"><ruby>酸<rt>す</rt></ruby>っぱい</div><div class="vocab-cn">酸的</div></div>
+                <div class="vocab-card"><div class="vocab-word"><ruby>苦<rt>にが</rt></ruby>い</div><div class="vocab-cn">苦的</div></div>
+                <div class="vocab-card"><div class="vocab-word"><ruby>濃<rt>こ</rt></ruby>い</div><div class="vocab-cn">濃郁的</div></div>
+                <div class="vocab-card"><div class="vocab-word"><ruby>薄<rt>うす</rt></ruby>い</div><div class="vocab-cn">清淡的</div></div>
+                <div class="vocab-card"><div class="vocab-word"><ruby>多<rt>おお</rt></ruby>い</div><div class="vocab-cn">多的</div></div>
+                <div class="vocab-card"><div class="vocab-word"><ruby>少<rt>すく</rt></ruby>ない</div><div class="vocab-cn">少的</div></div>
+                <div class="vocab-card"><div class="vocab-word">いい</div><div class="vocab-cn">好的</div></div>
+            </div>
+        </div>
+        <div class="page-number">22 / 30</div>
+    </div>
+
+    <!-- Slide 23: Grammar 4 (Past Adj) -->
+    <div class="slide">
+        <h2><ruby>文法<rt>ぶんぽう</rt></ruby> 4：い<ruby>形<rt>けい</rt></ruby> <ruby>過去形<rt>かこけい</rt></ruby></h2>
+        <div class="content">
+            <div style="background: white; padding: 20px; border-radius: 15px; border: 2px solid #ccc;">
+                <p><strong><ruby>肯定<rt>こうてい</rt></ruby>:</strong> <span style="text-decoration: line-through;">い</span> <i class="fa-solid fa-arrow-right"></i> <strong>かったです</strong></p>
+                <p><strong><ruby>否定<rt>ひてい</rt></ruby>:</strong> <span style="text-decoration: line-through;">い</span> <i class="fa-solid fa-arrow-right"></i> <strong>くなかったです</strong></p>
+            </div>
+            <br>
+            <p>1. <ruby>美味<rt>おい</rt></ruby>し<strong>かったです</strong>。<span class="cn">(很好吃 - 過去)</span></p>
+            <p>2. <ruby>高<rt>たか</rt></ruby><strong>かったです</strong>。<span class="cn">(很貴 - 過去)</span></p>
+            <p>3. <ruby>安<rt>やす</rt></ruby><strong>くなかったです</strong>。<span class="cn">(不便宜 - 過去)</span></p>
+        </div>
+        <div class="page-number">23 / 30</div>
+    </div>
+
+    <!-- Slide 24: Practice G4 -->
+    <div class="slide">
+        <h2><ruby>練習<rt>れんしゅう</rt></ruby> (過去式變化)</h2>
+        <div class="content">
+            <p>請改成過去肯定形 (～かったです)：</p>
+            <br>
+            <p>1. <ruby>甘<rt>あま</rt></ruby>い <i class="fa-solid fa-arrow-right"></i> _______________</p>
+            <p class="cn">(當時很甜)</p>
+            <br>
+            <p>2. <ruby>辛<rt>から</rt></ruby>い <i class="fa-solid fa-arrow-right"></i> _______________</p>
+            <p class="cn">(當時很辣)</p>
+            <br>
+            <p>3. いい (例外) <i class="fa-solid fa-arrow-right"></i> _______________</p>
+            <p class="cn">(當時很好)</p>
+        </div>
+        <div class="page-number">24 / 30</div>
+    </div>
+
+    <!-- Slide 25: Game 3 -->
+    <div class="slide">
+        <h2>ゲーム：<ruby>文<rt>ぶん</rt></ruby><ruby>作<rt>づく</rt></ruby>り (句子重組)</h2>
+        <div class="content">
+            <p>請重組句子：</p>
+            <br>
+            <p>1. [ でした / とても / 料理 / おいしかった / は ]</p>
+            <p style="border-bottom: 2px solid #ccc; height: 40px; margin-bottom: 30px;"></p>
+            <p class="cn">料理非常好吃。</p>
+            <br>
+            <p>2. [ ません / 食べ / 一緒に / か ]</p>
+            <p style="border-bottom: 2px solid #ccc; height: 40px; margin-bottom: 30px;"></p>
+            <p class="cn">要不要一起吃？</p>
+        </div>
+        <div class="page-number">25 / 30</div>
+    </div>
+
+    <!-- Slide 26: Dialogue 4 -->
+    <div class="slide">
+        <h2><ruby>会話<rt>かいわ</rt></ruby> 4：お<ruby>会計<rt>かいけい</rt></ruby> (結帳)</h2>
+        <div class="content chat-container">
+            <div class="message msg-right">
+                ごちそうさまでした。<br>
+                お<ruby>会計<rt>かいけい</rt></ruby>を お<ruby>願<rt>ねが</rt></ruby>いします。
+                <span class="cn">多謝款待。麻煩結帳。</span>
+            </div>
+            <div class="message msg-left">
+                はい。ご<ruby>一緒<rt>いっしょ</rt></ruby>ですか。
+                <span class="cn">好的。一起付嗎？</span>
+            </div>
+            <div class="message msg-right">
+                いいえ、<ruby>別々<rt>べつべつ</rt></ruby>で。
+                <span class="cn">不，分開付。</span>
+            </div>
+            <div class="message msg-left">
+                はい、かしこまりました。
+                <span class="cn">好的，了解了。</span>
+            </div>
+        </div>
+        <div class="page-number">26 / 30</div>
+    </div>
+
+    <!-- Slide 27: Culture Note -->
+    <div class="slide">
+        <h2><ruby>文化<rt>ぶんか</rt></ruby>コラム (用餐禮儀)</h2>
+        <div class="content">
+            <div class="story-box">
+                <h3>あたたかい言葉</h3>
+                <ul>
+                    <li>食前：<strong>いただきます</strong> (我開動了)</li>
+                    <li>食後：<strong>ごちそうさまでした</strong> (多謝款待)</li>
+                </ul>
+                <hr>
+                <h3>マナー (禮儀)</h3>
+                <ul>
+                    <li><ruby>箸<rt>はし</rt></ruby> (筷子)：不能用筷子傳遞食物 (箸渡し)。</li>
+                    <li><ruby>音<rt>おと</rt></ruby> (聲音)：吃麵時發出聲音是OK的！(ズルズル)</li>
+                </ul>
+            </div>
+        </div>
+        <div class="page-number">27 / 30</div>
+    </div>
+
+    <!-- Slide 28: Summary -->
+    <div class="slide">
+        <h2>まとめ (總結)</h2>
+        <div class="content">
+            <div style="background: white; padding: 20px; border: 2px solid var(--primary); border-radius: 8px;">
+                <p>1. <strong>邀約</strong>：～ませんか (要不要?) / ～しましょう (吧!)</p>
+                <p>2. <strong>量詞</strong>：ひとつ、ふたつ、みっつ...</p>
+                <p>3. <strong>請求</strong>：～を ください。</p>
+                <p>4. <strong>過去感想</strong>：おいしかったです。</p>
+            </div>
+        </div>
+        <div class="page-number">28 / 30</div>
+    </div>
+
+    <!-- Slide 29: Homework -->
+    <div class="slide">
+        <h2><ruby>宿題<rt>しゅくだい</rt></ruby> (回家作業)</h2>
+        <div class="content">
+            <div class="story-box">
+                <p>1. 寫下你最喜歡的3種日本料理。</p>
+                <p>2. 寫下昨天晚餐的感想 (用過去式：おいしかった)。</p>
+                <p>3. 下週上課分享！</p>
+            </div>
+        </div>
+        <div class="page-number">29 / 30</div>
+    </div>
+
+    <!-- Slide 30: End -->
+    <div class="slide">
+        <div style="flex:1; display:flex; flex-direction:column; justify-content:center; align-items:center;">
+            <h1>おしまい</h1>
+            <p style="font-size: 30px; margin-top: 20px;">(結束)</p>
+            <br>
+            <p>お<ruby>疲<rt>つか</rt></ruby>れ<ruby>様<rt>さま</rt></ruby>でした！</p>
+            <p class="cn">大家辛苦了！</p>
+            <i class="fa-regular fa-face-smile-wink" style="font-size: 80px; color: var(--primary); margin-top: 50px;"></i>
+        </div>
+        <div class="page-number">30 / 30</div>
+    </div>
+
+    <script>
+        let isEditMode = false;
+        let isMoveMode = false;
+        let selectedElement = null;
+        let currentSlideIndex = 0;
+        const slides = document.querySelectorAll('.slide');
+        const pageIndicator = document.getElementById('page-indicator');
+        const toolbar = document.getElementById('toolbar');
+
+        // 初始化
+        showSlide(0);
+
+        function showSlide(index) {
+            if (index < 0) index = 0;
+            if (index >= slides.length) index = slides.length - 1;
+            
+            slides.forEach(s => s.classList.remove('active'));
+            slides[index].classList.add('active');
+            
+            currentSlideIndex = index;
+            if(pageIndicator) {
+                pageIndicator.innerText = `${currentSlideIndex + 1} / ${slides.length}`;
+            }
+        }
+
+        function changeSlide(direction) {
+            showSlide(currentSlideIndex + direction);
+        }
+
+        document.addEventListener('keydown', function(e) {
+            if(isEditMode) return;
+            if (e.key === 'ArrowRight') changeSlide(1);
+            else if (e.key === 'ArrowLeft') changeSlide(-1);
+        });
+
+        function toggleEdit() {
+            if (isMoveMode) toggleMove();
+            isEditMode = !isEditMode;
+            const btn = document.getElementById('btn-edit');
+            slides.forEach(slide => slide.setAttribute('contenteditable', isEditMode));
+            if (isEditMode) {
+                btn.innerHTML = "💾 完成編輯";
+                btn.classList.add('active');
+            } else {
+                btn.innerHTML = "✏️ 編輯文字";
+                btn.classList.remove('active');
+            }
+        }
+
+        function toggleMove() {
+            if (isEditMode) toggleEdit();
+            isMoveMode = !isMoveMode;
+            const btn = document.getElementById('btn-move');
+            const body = document.body;
+            const draggables = document.querySelectorAll('p, li, h2, h3, .story-box, .game-card, .blank, img');
+
+            if (isMoveMode) {
+                body.classList.add('move-mode');
+                btn.innerHTML = "💾 鎖定位置";
+                btn.classList.add('active');
+                draggables.forEach(el => {
+                    el.classList.add('draggable');
+                    if(el.tagName === 'IMG') el.setAttribute('draggable', false);
+                    el.onmousedown = dragMouseDown;
+                });
+                alert("✋ 移動模式已開啟！\n您可以拖曳畫面上的文字或圖片。\n如果文字換行了，可以把它拖到正確位置。");
+            } else {
+                body.classList.remove('move-mode');
+                btn.innerHTML = "✋ 移動模式";
+                btn.classList.remove('active');
+                draggables.forEach(el => {
+                    el.classList.remove('draggable');
+                    el.onmousedown = null;
+                });
+            }
+        }
+
+        function triggerImageUpload() { document.getElementById('img-upload').click(); }
+
+        function handleImageUpload(input) {
+            if (input.files && input.files[0]) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const img = document.createElement('img');
+                    img.src = e.target.result;
+                    img.style.width = "200px";
+                    img.style.position = "absolute";
+                    img.style.top = "100px";
+                    img.style.left = "100px";
+                    img.style.zIndex = "100";
+                    img.classList.add('draggable');
+                    img.onclick = function() {
+                        selectedElement = img;
+                        document.querySelectorAll('img').forEach(i => i.style.outline = "none");
+                        img.style.outline = "3px solid #c0392b";
+                    };
+                    const activeSlide = document.querySelector('.slide.active');
+                    if (activeSlide) {
+                        activeSlide.appendChild(img);
+                        if(isMoveMode) img.onmousedown = dragMouseDown;
+                    }
+                }
+                reader.readAsDataURL(input.files[0]);
+            }
+        }
+
+        function adjustSize(delta) {
+            if (selectedElement && selectedElement.tagName === 'IMG') {
+                const w = parseFloat(window.getComputedStyle(selectedElement).width);
+                selectedElement.style.width = (w + (delta * 10)) + "px";
+                return;
+            }
+            const selection = window.getSelection();
+            if (selection.rangeCount > 0 && !selection.isCollapsed) {
+                const node = selection.anchorNode.parentElement;
+                if (node) {
+                    const currentSize = parseFloat(window.getComputedStyle(node).fontSize);
+                    node.style.fontSize = (currentSize + delta) + "px";
+                }
+            } else if (isEditMode) {
+                alert("請先選取一段文字，或點擊圖片！");
+            } else {
+                 alert("請先選取圖片，或進入編輯模式選取文字！");
+            }
+        }
+        
+        function dragMouseDown(e) {
+            if (!isMoveMode) return;
+            e.preventDefault();
+            let elmnt = e.target;
+            while (!elmnt.classList.contains('draggable') && elmnt.parentElement) {
+                elmnt = elmnt.parentElement;
+                if(elmnt.tagName === 'BODY') return;
+            }
+            if(elmnt.tagName === 'IMG') {
+                selectedElement = elmnt;
+                document.querySelectorAll('img').forEach(i => i.style.outline = "none");
+                elmnt.style.outline = "3px solid #c0392b";
+            }
+            const style = window.getComputedStyle(elmnt);
+            if (style.position === 'static') {
+                const rect = elmnt.getBoundingClientRect();
+                const slide = elmnt.closest('.slide');
+                if (slide) {
+                    const slideRect = slide.getBoundingClientRect();
+                    elmnt.style.position = 'absolute';
+                    elmnt.style.width = rect.width + 'px';
+                    elmnt.style.left = (rect.left - slideRect.left) + 'px';
+                    elmnt.style.top = (rect.top - slideRect.top) + 'px';
+                    elmnt.style.margin = '0';
+                    elmnt.style.zIndex = '1000';
+                }
+            }
+            let pos3 = e.clientX;
+            let pos4 = e.clientY;
+            document.onmouseup = closeDragElement;
+            document.onmousemove = elementDrag;
+            function elementDrag(e) {
+                e.preventDefault();
+                let pos1 = pos3 - e.clientX;
+                let pos2 = pos4 - e.clientY;
+                pos3 = e.clientX;
+                pos4 = e.clientY;
+                elmnt.style.top = (elmnt.offsetTop - pos2) + "px";
+                elmnt.style.left = (elmnt.offsetLeft - pos1) + "px";
+            }
+            function closeDragElement() {
+                document.onmouseup = null;
+                document.onmousemove = null;
+            }
+        }
+
+        function toggleToolbar() {
+            toolbar.classList.toggle('minimized');
+            const btn = document.getElementById('toggle-btn');
+            if (toolbar.classList.contains('minimized')) {
+                btn.innerText = '▲';
+            } else {
+                btn.innerText = '▼';
+            }
+        }
+        
+        document.addEventListener('wheel', function(e) {
+            if (selectedElement && selectedElement.tagName === 'IMG' && isMoveMode) {
+                e.preventDefault();
+                const delta = e.deltaY > 0 ? -10 : 10;
+                const w = parseFloat(window.getComputedStyle(selectedElement).width);
+                selectedElement.style.width = Math.max(50, w + delta) + "px";
+            }
+        }, { passive: false });
+    </script>
+</body>
+</html>
